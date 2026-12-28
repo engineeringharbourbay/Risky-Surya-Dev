@@ -1,0 +1,164 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-electric-blue: #2563EB;
+  --color-on-electric-blue: #FFFFFF;
+  --color-cyan-accent: #22D3EE;
+  --color-on-cyan-accent: #032B35;
+  --color-success: #10B981;
+  --color-on-success: #022C22;
+  --color-warning: #F59E0B;
+  --color-on-warning: #271700;
+
+  --color-light-primary: #004AC6;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #2563EB;
+  --color-light-on-primary-container: #FFFFFF;
+  --color-light-secondary: #0891B2;
+  --color-light-on-secondary: #1E1E1E;
+  --color-light-secondary-container: #CFFAFE;
+  --color-light-on-secondary-container: #0E7490;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-background: #F8FAFC;
+  --color-light-on-background: #0F172A;
+  --color-light-surface: #F8FAFC;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F1F5F9;
+  --color-light-surface-container: #E2E8F0;
+  --color-light-surface-container-high: #CBD5E1;
+  --color-light-on-surface: #0F172A;
+  --color-light-on-surface-variant: #475569;
+  --color-light-outline: #64748B;
+  --color-light-outline-variant: #CBD5E1;
+
+  --color-dark-primary: #93C5FD;
+  --color-dark-on-primary: #00235B;
+  --color-dark-primary-container: #2563EB;
+  --color-dark-on-primary-container: #FFFFFF;
+  --color-dark-secondary: #22D3EE;
+  --color-dark-on-secondary: #032B35;
+  --color-dark-secondary-container: #0E3A47;
+  --color-dark-on-secondary-container: #A5F3FC;
+  --color-dark-error: #FFB4AB;
+  --color-dark-on-error: #690005;
+  --color-dark-background: #07090F;
+  --color-dark-on-background: #F1F5F9;
+  --color-dark-surface: #0A0D14;
+  --color-dark-surface-container-lowest: #07090F;
+  --color-dark-surface-container-low: #10141F;
+  --color-dark-surface-container: #151B29;
+  --color-dark-surface-container-high: #1C2333;
+  --color-dark-surface-container-highest: #252E42;
+  --color-dark-on-surface: #F1F5F9;
+  --color-dark-on-surface-variant: #94A3B8;
+  --color-dark-outline: #64748B;
+  --color-dark-outline-variant: #1E293B;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-headline: "Space Grotesk", sans-serif;
+  --font-title: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-label: "Inter", sans-serif;
+  --font-mono: "Space Mono", monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+  --spacing-section-sm: 48px;
+  --spacing-section-lg: 96px;
+  --spacing-page-margin: 24px;
+
+  --radius-sm: 6px;
+  --radius-DEFAULT: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .blueprint-grid {
+    background-image:
+      linear-gradient(to right, rgba(34, 211, 238, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(34, 211, 238, 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  @media (max-width: 767px) {
+    .blueprint-grid {
+      background-size: 36px 36px;
+    }
+  }
+
+  @keyframes floatSlow {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .animate-float-slow {
+    animation: floatSlow 6s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-float-slow {
+      animation: none;
+    }
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+/* Precision A4 print rules for Work Report & Invoice PDF generators */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .blueprint-grid,
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+
+  body.printing-report .print-target-report,
+  body.printing-invoice .print-target-invoice {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: 100%;
+    margin: 0 !important;
+    padding: 20px !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    z-index: 9999;
+  }
+
+  body.printing-report .print-hide-when-report,
+  body.printing-invoice .print-hide-when-invoice {
+    display: none !important;
+  }
+}
